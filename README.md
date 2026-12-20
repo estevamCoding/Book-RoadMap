@@ -6,7 +6,7 @@ Skill para agentes de IA que entrevista você sobre qualquer tema que deseja apr
 
 - **Entrevista adaptativa (4 a 7 perguntas):** faz uma pergunta por vez com opções interativas, começando pelo seu objetivo real ("porquê"), passando por nível atual, estilo de leitura preferido, idioma e restrições — pulando o que já estiver claro. Funciona para qualquer assunto (técnico, negócios, filosofia, ciência, história, ficção, etc.).
 - **Curadoria enxuta e sequencial:** prioriza o melhor aprofundamento na menor quantidade de livros, sem obras redundantes. Cada livro ocupa um papel distinto e fecha uma lacuna deixada pelo anterior, com conceitos-chave ramificados entre etapas quando relevante.
-- **Verificação na web:** quando a ferramenta `search_web` está disponível, confirma título exato, autor(es), ano, ISBN-13 (usado para carregar capas automaticamente pela Open Library), existência de tradução em PT-BR, número aproximado de páginas e escopo real (consultando fontes como Open Library e Goodreads).
+- **Verificação na web:** quando o agente tem uma ferramenta de busca (`WebSearch` no Claude Code, `search_web` no Gemini CLI / Antigravity), confirma título exato, autor(es), ano, ISBN-13 (usado para carregar capas automaticamente pela Open Library), existência de tradução em PT-BR, número aproximado de páginas e escopo real (consultando fontes como Open Library e Goodreads).
 - **Trilha HTML interativa:** gera um arquivo único (`trilha-<slug>.html`) a partir de `assets/roadmap-template.html`, substituindo apenas o bloco JSON em `<script type="application/json" id="roadmap-data">`.
 
 ## Estrutura do repositório
@@ -15,25 +15,42 @@ Skill para agentes de IA que entrevista você sobre qualquer tema que deseja apr
 book-roadmap/
 ├── SKILL.md                      # Instruções completas da skill
 ├── README.md                     # Este guia de instalação e uso
+├── LICENSE                       # Licença MIT
 └── assets/
     └── roadmap-template.html     # Template HTML/CSS/JS da trilha interativa
 ```
 
 ## Como instalar
 
-Clone este repositório na pasta de skills do seu agente (substitua `<seu-usuario>` pelo seu usuário no GitHub):
+Clone este repositório na pasta de skills do seu agente. A pasta de destino deve se chamar `book-roadmap`.
+
+**Claude Code** (disponível em todos os projetos):
+
+```bash
+git clone https://github.com/estevamCoding/Book-RoadMap-Claude.git ~/.claude/skills/book-roadmap
+```
+
+Para instalar só em um projeto, clone em `.claude/skills/book-roadmap` dentro do repositório do projeto. Depois, reinicie o Claude Code e use `/book-roadmap` ou apenas peça uma trilha de livros.
 
 **Antigravity / Gemini CLI:**
 
 ```bash
-git clone https://github.com/<seu-usuario>/book-roadmap.git ~/.gemini/config/skills/book-roadmap
+git clone https://github.com/estevamCoding/Book-RoadMap-Claude.git ~/.gemini/config/skills/book-roadmap
 ```
 
 **Diretório genérico de skills (`~/.agents`):**
 
 ```bash
-git clone https://github.com/<seu-usuario>/book-roadmap.git ~/.agents/skills/book-roadmap
+git clone https://github.com/estevamCoding/Book-RoadMap-Claude.git ~/.agents/skills/book-roadmap
 ```
+
+### Como atualizar
+
+```bash
+cd ~/.claude/skills/book-roadmap && git pull
+```
+
+(Troque o caminho pela pasta onde você instalou.)
 
 ## Como usar
 
@@ -53,3 +70,7 @@ git clone https://github.com/<seu-usuario>/book-roadmap.git ~/.agents/skills/boo
 - **Anotações por livro:** campo de notas salvo automaticamente no `localStorage` do navegador (separado por trilha).
 - **Conceitos-chave:** clique nos nós ramificados para ler o resumo da ponte conceitual antes do próximo livro.
 - **Exportar para PDF:** clique em **Salvar PDF** no cabeçalho para abrir uma versão limpa pronta para impressão.
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE). Sinta-se livre para usar, modificar e compartilhar.
